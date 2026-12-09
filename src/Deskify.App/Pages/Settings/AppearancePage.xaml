@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Deskify.Pages.Settings.AppearancePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dk="using:Deskify.Design.Controls">
+    <ScrollViewer>
+        <Grid>
+        <StackPanel Padding="{StaticResource DkPagePadding}" MaxWidth="{StaticResource DkContentMaxWidth}">
+            <dk:PageHeader x:Name="Header" />
+            <dk:SettingCard Glyph="&#xE790;" Header="App theme" Description="Choose how Deskify looks.">
+                <ComboBox x:Name="ThemeBox" MinWidth="200" SelectionChanged="ThemeBox_SelectionChanged">
+                    <ComboBoxItem Content="Dark" Tag="Dark" />
+                    <ComboBoxItem Content="Light" Tag="Light" />
+                    <ComboBoxItem Content="Use system setting" Tag="System" />
+                </ComboBox>
+            </dk:SettingCard>
+            <dk:SettingCard Glyph="&#xE771;" Header="Accent color" Description="Used for highlights, toggles and selection.">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <dk:ColorPickerButton x:Name="AccentPicker" AutomationProperties.Name="Custom accent color" />
+                    <ComboBox x:Name="AccentModeBox" MinWidth="200" AutomationProperties.Name="Accent color" SelectionChanged="AccentModeBox_SelectionChanged">
+                        <ComboBoxItem Content="Windows accent" Tag="System" />
+                        <ComboBoxItem Content="Custom" Tag="Custom" />
+                    </ComboBox>
+                </StackPanel>
+            </dk:SettingCard>
+            <dk:SettingCard x:Name="BackdropCard" Glyph="&#xE81E;" Header="Window material"
+                            Description="What shows through behind the Deskify window.">
+                <ComboBox x:Name="BackdropBox" MinWidth="200" SelectionChanged="BackdropBox_SelectionChanged">
+                    <ComboBoxItem Content="Glass" Tag="Acrylic" />
+                    <ComboBoxItem Content="Mica" Tag="Mica" />
+                    <ComboBoxItem Content="Mica Alt" Tag="MicaAlt" />
+                    <ComboBoxItem Content="Solid" Tag="Solid" />
+                </ComboBox>
+            </dk:SettingCard>
+            <dk:SettingCard x:Name="TransparencyCard" Glyph="&#xEF1F;" Header="Window transparency"
+                            Description="How much of the desktop shows through the glass.">
+                <dk:LabeledSlider x:Name="TransparencySlider" Format="Percent" Minimum="0" Maximum="1" StepFrequency="0.01" />
+            </dk:SettingCard>
+            <dk:SettingCard Glyph="&#xE7FB;" Header="Panel opacity" Description="How solid the rounded panels are.">
+                <dk:LabeledSlider x:Name="PanelOpacitySlider" Format="Percent" Minimum="0" Maximum="1" StepFrequency="0.01" />
+            </dk:SettingCard>
+            <dk:SettingCard Glyph="&#xE8D2;" Header="Heading font"
+                            Description="Used for the spaced capital titles of pages and sections.">
+                <ComboBox x:Name="HeadingFontBox" MinWidth="220" MaxDropDownHeight="420" SelectionChanged="HeadingFontBox_SelectionChanged">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <TextBlock Text="{x:Bind}" FontFamily="{x:Bind}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </dk:SettingCard>
+        </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

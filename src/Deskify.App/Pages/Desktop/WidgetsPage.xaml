@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Deskify.Pages.Desktop.WidgetsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dk="using:Deskify.Design.Controls">
+    <ScrollViewer>
+        <Grid>
+            <StackPanel Padding="{StaticResource DkPagePadding}" MaxWidth="{StaticResource DkContentMaxWidth}">
+                <dk:PageHeader x:Name="Header"
+                               Subtitle="Widgets sit on your desktop behind your windows. Their look follows Settings › Widget style unless you pick one per widget." />
+                <dk:SettingCard Glyph="&#xE7C2;" Header="Edit layout"
+                                Description="Brings your widgets to the front: drag one to move it, drag its corner to resize it. They snap to an 8 px grid and to screen edges.">
+                    <Button x:Name="EditButton" Content="Edit layout" Click="EditButton_Click" MinWidth="120" />
+                </dk:SettingCard>
+                <dk:SectionLabel Text="Add a widget" />
+                <ItemsRepeater x:Name="Gallery">
+                    <ItemsRepeater.Layout>
+                        <UniformGridLayout MinItemWidth="210" MinItemHeight="92" MinColumnSpacing="8" MinRowSpacing="8" ItemsStretch="Fill" />
+                    </ItemsRepeater.Layout>
+                </ItemsRepeater>
+                <dk:SectionLabel x:Name="PlacedLabel" Text="On your desktop" />
+                <StackPanel x:Name="Placed" />
+                <TextBlock x:Name="EmptyText" Style="{StaticResource DkCaption}" Margin="22,0,0,0"
+                           Text="No widgets yet. Add one above; it appears on the right side of your screen." />
+                <dk:SettingCard Glyph="&#xE777;" Header="Restore defaults" Margin="0,18,0,0"
+                                Description="Removes every widget from your desktop and from this list.">
+                    <Button x:Name="RestoreButton" Content="Restore defaults" Click="RestoreButton_Click" />
+                </dk:SettingCard>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

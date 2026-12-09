@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Deskify.Pages.PlannedSectionPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dk="using:Deskify.Design.Controls">
+    <ScrollViewer>
+        <Grid>
+        <StackPanel Padding="{StaticResource DkPagePadding}" MaxWidth="{StaticResource DkContentMaxWidth}">
+            <dk:PageHeader x:Name="Header" />
+
+            <Border Style="{StaticResource DkCard}" Margin="0,24,0,0" Padding="30,24" CornerRadius="{StaticResource DkRadiusLarge}">
+                <StackPanel Spacing="14">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <FontIcon x:Name="Icon" FontSize="22" />
+                        <TextBlock x:Name="StageText" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource DkCaption}"
+                               Text="Here is what this page will include:" />
+                    <ItemsControl x:Name="FeatureList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Grid ColumnSpacing="10" Margin="0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Ellipse Width="5" Height="5" Fill="{ThemeResource DkTextSecondary}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{x:Bind}" TextWrapping="Wrap" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

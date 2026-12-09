@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Deskify.Pages.Battery.BatteryDevicesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dk="using:Deskify.Design.Controls">
+    <ScrollViewer>
+        <Grid>
+            <StackPanel Padding="{StaticResource DkPagePadding}" MaxWidth="{StaticResource DkContentMaxWidth}">
+                <dk:PageHeader x:Name="Header" />
+                <StackPanel x:Name="Body" />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Deskify.Pages.Tweaks.WindhawkPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dk="using:Deskify.Design.Controls">
+    <ScrollViewer>
+        <Grid>
+            <StackPanel Padding="{StaticResource DkPagePadding}" MaxWidth="{StaticResource DkContentMaxWidth}">
+                <dk:PageHeader x:Name="Header"
+                               Subtitle="Deskify's tweaks run through Windhawk, a free tool that applies small mods to Windows. Deskify reads and changes their settings for you." />
+
+                <dk:SettingCard x:Name="StatusCard" Glyph="&#xE945;" Header="Windhawk">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Refresh" Click="Refresh_Click" />
+                        <Button x:Name="OpenButton" Content="Open Windhawk" Click="Open_Click" />
+                        <Button x:Name="DownloadButton" Content="Download" Style="{StaticResource AccentButtonStyle}" Click="Download_Click" />
+                    </StackPanel>
+                </dk:SettingCard>
+
+                <Border x:Name="StepsCard" Style="{StaticResource DkCard}" CornerRadius="{StaticResource DkRadiusLarge}" Padding="28,20" Margin="0,0,0,6">
+                    <StackPanel Spacing="10">
+                        <TextBlock x:Name="StepsTitle" FontWeight="SemiBold" />
+                        <TextBlock x:Name="DownloadStep" TextWrapping="Wrap"><Run FontWeight="SemiBold">1.</Run> Download Windhawk from windhawk.net and install it with the default options.</TextBlock>
+                        <TextBlock TextWrapping="Wrap"><Run x:Name="ModsStepNumber" FontWeight="SemiBold" Text="2." /> In Windhawk, open Explore and install the mods you want. "Get in Windhawk" on each tweak opens its page.</TextBlock>
+                        <TextBlock TextWrapping="Wrap"><Run x:Name="BackStepNumber" FontWeight="SemiBold" Text="3." /> Come back here: Deskify finds them by itself, and you set them up from Tweaks › Tray.</TextBlock>
+                        <TextBlock Style="{StaticResource DkCaption}" TextWrapping="Wrap"
+                                   Text="Mods are compiled by Windhawk when you install them, so installing stays in Windhawk. Turning them on and off and all their settings work from Deskify." />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel x:Name="ModList" Margin="0,6,0,0" />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

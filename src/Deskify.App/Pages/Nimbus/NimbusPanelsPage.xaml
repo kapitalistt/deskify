@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<local:NimbusPageBase
+    x:Class="Deskify.Pages.Nimbus.NimbusPanelsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Deskify.Pages.Nimbus"
+    xmlns:dk="using:Deskify.Design.Controls">
+    <ScrollViewer>
+        <Grid>
+            <StackPanel Padding="{StaticResource DkPagePadding}" MaxWidth="{StaticResource DkContentMaxWidth}">
+                <dk:PageHeader x:Name="Header" />
+                <StackPanel x:Name="Body" />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</local:NimbusPageBase>

@@ -1,0 +1,12 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/Deskify.App/Deskify.App.csproj" />
+    <Project Path="src/Deskify.Core/Deskify.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Deskify.Core.Tests/Deskify.Core.Tests.csproj" />
+  </Folder>
+</Solution>

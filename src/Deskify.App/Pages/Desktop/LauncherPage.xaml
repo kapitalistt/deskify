@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Deskify.Pages.Desktop.LauncherPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dk="using:Deskify.Design.Controls">
+    <ScrollViewer>
+        <Grid>
+            <StackPanel Padding="{StaticResource DkPagePadding}" MaxWidth="{StaticResource DkContentMaxWidth}">
+                <dk:PageHeader x:Name="Header"
+                               Subtitle="Press the shortcut anywhere, type a few letters, press Enter. Esc closes it." />
+                <dk:SettingCard Glyph="&#xE721;" Header="Quick Launcher">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="TryButton" Content="Open now" Click="Try_Click" />
+                        <ToggleSwitch x:Name="EnabledToggle" OnContent="On" OffContent="Off" Toggled="Changed" />
+                    </StackPanel>
+                </dk:SettingCard>
+                <dk:SettingCard Glyph="&#xE765;" Header="Shortcut" Description="Click, then press the keys.">
+                    <dk:HotkeyBox x:Name="HotkeyBox" />
+                </dk:SettingCard>
+                <dk:SettingCard Glyph="&#xE7AC;" Header="Find apps" Description="Everything in the Start menu.">
+                    <ToggleSwitch x:Name="AppsToggle" OnContent="On" OffContent="Off" Toggled="Changed" />
+                </dk:SettingCard>
+                <dk:SettingCard Glyph="&#xE8B7;" Header="Find folders" Description="Desktop, Documents, Downloads, Pictures, Music, Videos and folders inside them.">
+                    <ToggleSwitch x:Name="FoldersToggle" OnContent="On" OffContent="Off" Toggled="Changed" />
+                </dk:SettingCard>
+                <dk:SettingCard Glyph="&#xE8A5;" Header="Find files" Description="Files in those folders (up to 4 levels deep).">
+                    <ToggleSwitch x:Name="FilesToggle" OnContent="On" OffContent="Off" Toggled="Changed" />
+                </dk:SettingCard>
+                <dk:SettingCard Glyph="&#xE8B3;" Header="Icon size" Description="Size of the icons in the results. Rows grow with it.">
+                    <dk:LabeledSlider x:Name="IconSizeSlider" Format="Pixels" Minimum="16" Maximum="40" StepFrequency="2" />
+                </dk:SettingCard>
+                <dk:SettingCard x:Name="IndexCard" Glyph="&#xE72C;" Header="Search index">
+                    <Button Content="Rebuild" Click="Rebuild_Click" />
+                </dk:SettingCard>
+                <TextBlock x:Name="ErrorText" Foreground="{ThemeResource SystemFillColorCriticalBrush}" Margin="22,12,0,0" Visibility="Collapsed" TextWrapping="Wrap" />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>
