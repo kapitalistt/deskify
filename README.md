@@ -1,50 +1,49 @@
 # Deskify
 
-Windows 10/11 customization suite: tweaks, desktop widgets, live panels, battery monitor and seasonal effects in one app.
+Deskify brings wallpaper-tinted live panels, desktop widgets, and taskbar customization together in one Windows app.
 
-## Download
+[Download for Windows x64](https://github.com/kapitalistt/deskify/releases/latest) · [Report an issue](https://github.com/kapitalistt/deskify/issues) · [MIT License](LICENSE)
 
-Download the Windows x64 ZIP from [GitHub Releases](https://github.com/kapitalistt/deskify/releases/latest) and extract the whole archive before running `Deskify.exe`. Install the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) if needed.
+![Deskify home screen showing the Tweaks, Desktop, Personalization, Nimbus, Battery Hub, and Settings sections](assets/deskify-screenshot.jpg)
 
-## Build
+## What you can do
 
-Requirements: .NET SDK 10+ (SDK 11 works), Windows 10 1809 or later.
+| Feature | On your desktop |
+| --- | --- |
+| **Nimbus** | Arrange live panels as chips, a bar, an island, or a game overlay. Tint them from your wallpaper or choose a palette. |
+| **Widgets and Quick Launcher** | Keep glanceable information on the desktop and open apps from the keyboard. |
+| **Battery Hub** | Check supported wireless devices from a taskbar widget. |
+| **Seasonal effects** | Add effects such as falling snow to the desktop. |
+| **Windows tweaks** | Customize the taskbar, tray, Start menu, and Explorer through [Windhawk](https://windhawk.net/). |
+| **Saved setups** | Switch between personal layouts and export configurations to reuse them later. |
+
+## Get started
+
+1. Download the Windows x64 ZIP from [GitHub Releases](https://github.com/kapitalistt/deskify/releases/latest).
+2. Extract the entire ZIP and run `Deskify.exe` from the extracted folder.
+3. Open **Nimbus → Panels** to set up a live panel, then choose **Look → From the wallpaper** to match it to your desktop.
+
+Deskify runs on Windows 10 and 11. Install the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) if it is missing. Windhawk is required for the tweaks it powers.
+
+## Build from source
+
+Use Windows and the .NET 10 SDK or later.
 
 ```powershell
-dotnet build src/Deskify.App -p:Platform=x64
-dotnet test tests/Deskify.Core.Tests
+dotnet build src/Deskify.App/Deskify.App.csproj -p:Platform=x64
+dotnet test tests/Deskify.Core.Tests/Deskify.Core.Tests.csproj -p:Platform=x64
 ```
 
 Debug output: `src/Deskify.App/bin/x64/Debug/net10.0-windows10.0.19041.0/win-x64/Deskify.exe`
 
-Release build to a fixed folder (`artifacts\Deskify\Deskify.exe`):
+To publish an unpackaged release to `artifacts/Deskify`, run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\publish.ps1
 ```
 
-Unpackaged; the Windows App SDK runtime is copied next to the exe. Needs the .NET 10 Desktop Runtime.
-
-## Layout
-
-```
-src/Deskify.Core     UI-free services: settings (JSON, atomic save, backup), configs (named saved setups), logging, paths,
-                     autostart, Windows version,
-                     design models (SurfaceStyle presets, colors/accent shades), hotkey parsing
-src/Deskify.App      WinUI 3 app
-  Design/            design tokens, shared styles, heading style, shared controls (PageHeader, SectionLabel, SettingCard,
-                     ColorPickerButton, LabeledSlider, HotkeyBox), Surfaces/ (SurfacePresenter: the renderer every widget/panel uses)
-  Shell/             main window (top bar, search, config menu), animated sidebar, tray icon, message window, appearance (theme, accent, Mica/Acrylic)
-  Services/          hotkeys, search index, config actions and dialogs, wallpaper loader, font list
-  Modules/           IModule contract + registry; sections and their subsection pages
-  Pages/             section pages
-tests/               unit tests for Deskify.Core
-tools/make_icon.py   regenerates assets/deskify.ico / .png
-tools/publish.ps1    Release build into artifacts/Deskify
-```
-
-User data: `%LOCALAPPDATA%\Deskify` (`settings.json`, `settings.json.bak`, `configs\`, `logs\`, `backups\`).
+The [WinUI 3 app](src/Deskify.App), [core services](src/Deskify.Core), and [tests](tests/Deskify.Core.Tests) are separate projects. Settings, saved setups, logs, and backups live in `%LOCALAPPDATA%\Deskify`.
 
 ## License
 
-Deskify is available under the [MIT License](LICENSE). Third-party components are distributed under their respective terms. The Windows release includes their notices.
+Deskify is available under the [MIT License](LICENSE). See the [third-party notices](THIRD-PARTY-NOTICES.md) for bundled dependencies.
